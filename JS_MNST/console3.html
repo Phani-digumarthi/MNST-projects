@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const prices = [1000,2000,2500,2600,1600,1800,3000]
+        function check(element){
+            return element>2000
+        }
+
+        let filter1= filter(check);
+        console.log(prices);
+        console.log(filter1);
+
+        let arrowfilter=prices.filter((price)=>price>2000);
+        console.log(arrowfilter)
+        
+        let ages=[10,30,45,35,25,13]
+        let newage=ages.filter((ages)=>ages>20);
+        console.log(newage)
+
+        let newnames=names.filter(na=>na.length>5);
+        console.log(newnames)
+    </script>
+</body>
+</html>

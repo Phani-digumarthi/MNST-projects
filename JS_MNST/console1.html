@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let cse=[3,4,5,6]
+        let cse1=cse.map((x)=>x*3);
+        console.log(cse1)
+
+        let csenumbers=[1,2,3,4,5,6]
+
+        function cse reduce(acccumulator,currentvalue){
+            return acccumulator+currentvalue;
+        }
+
+        let sum=csenumbers.reduce(csereduce)
+        console.log(sum)
+
+        let const expenses=[2000,4000,6000,1500];
+        let sal=10000;
+        let balance=expenses.reduce((acccumulator,currentvalue)=>acccumulator-currentvalue,sal);
+        console,.log(balance);
+
+    </script>
+</body>
+</html>

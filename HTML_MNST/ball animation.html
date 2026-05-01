@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ball1{
+            height: 100px;
+            width: 100px;
+            background-color: rgb(225, 194, 23);
+            animation-name: cse;
+            animation-duration: 1s;
+            border-radius: 50px;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+            position:relative;
+            margin-right: 20px;
+            border: dashed;
+            border-color: aliceblue;
+        }
+        .ball2{
+            height: 100px;
+            width: 100px;
+            background-color: rgb(225, 194, 23);
+            animation-name: cse2;
+            animation-duration:1s;
+            border-radius: 50px;
+            animation-iteration-count: infinite;
+            animation-direction:alternate;
+            position:relative;
+            border: dashed;
+            border-color: aliceblue;
+        }
+            @keyframes cse{
+            from{
+                top:0px;
+            }
+            to{
+                top:300px;
+                background-color: red;
+            }
+        }
+        @keyframes cse2{
+            from{
+                top:300px;
+            }
+            to{
+                top:0px;
+                background-color: red;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div style="display:flex; justify-content: space-between;">
+        <div class="ball1"></div>
+        <div class="ball2"></div>
+        <div class="ball1"></div>
+        <div class="ball2"></div>
+        
+    </div>
+</body>
+</html>

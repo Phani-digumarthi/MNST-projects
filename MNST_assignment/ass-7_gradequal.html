@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Qualification Check</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Check Qualification</h2>
+    <p>Grade: A</p>
+    <p>Passing Year: 2020</p>
+    <p>Result: <span id="result"></span></p>
+    <button onclick="checkQualification()">Check</button>
+    <script>
+        function checkQualification() {
+            let grade = "A"; 
+            let passingYear = 2019; 
+
+            let result = (["A", "B", "C"][0] === grade) * (2020 - passingYear) ? "Qualify" : "Fail";
+            console.log(result);
+            document.getElementById("result").innerText = result;
+        }
+    </script>
+</body>
+</html>

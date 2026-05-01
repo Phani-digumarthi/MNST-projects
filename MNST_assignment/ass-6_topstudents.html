@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 3 Students</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', sans-serif;
+        }
+        h2 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f2f1f1;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Top 3 Students</h2>
+    <ul id="topStudents"></ul>
+    <script>
+        const students = [
+            { name: "PHANI", rollNumber: "22MH1A0514", marks: 95 },
+            { name: "ANIL", rollNumber: "22MH1A0504", marks: 89 },
+            { name: "MOULI", rollNumber: "22MH1A0536", marks: 92 },
+            { name: "VINAY", rollNumber: "22MH1A0522", marks: 85 },
+            { name: "SIDDU", rollNumber: "22MH1A0528", marks: 84 }
+        ];
+        function getTopStudents(students) {
+            return students.sort((a, b) => b.marks - a.marks).slice(0, 3);
+        }
+        function displayTopStudents() {
+            const topStudents = getTopStudents(students);
+            const list = document.getElementById("topStudents");
+            list.innerHTML = "";
+            
+            topStudents.forEach(student => {
+                const listItem = document.createElement("li");
+                listItem.textContent = `${student.name} (Roll No: ${student.rollNumber}) - Marks: ${student.marks}`;
+                list.appendChild(listItem);
+            });
+        }
+        displayTopStudents();
+    </script>
+</body>
+</html>

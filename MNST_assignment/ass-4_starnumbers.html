@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Pattern</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 50vh;
+            margin: 0;
+        }
+        h2 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #2e2727;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ad1515;
+        }
+    </style>
+</head>
+<body>
+    <h2>Star Pattern Generator</h2>
+    <label>Enter number of rows:</label><br><br>
+    <input type="number" id="rows" required><br><br>
+    <button onclick="generatePattern()">Generate</button>
+    <p id="output"></p>
+    <script>
+        function generatePattern() {
+            let rows = document.getElementById("rows").value;
+            let pattern = "";
+            for (let i = 1; i <= rows; i++) {
+                for (let j = 1; j <= i; j++) {
+                    pattern += "*";
+                }
+                pattern += "\n";
+            }         
+            document.getElementById("output").innerText = pattern;
+        }
+    </script>
+</body>
+</html>

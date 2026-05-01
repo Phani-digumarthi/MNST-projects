@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let p=new Promise(function(resolve, reject) {
+            
+        });
+        console.log(p);
+        let count=true;
+        let p1=new Promise(function(resolve, reject){
+            if(count)
+            resolve('promise success');
+        else
+        reject('promise failed');
+        });
+        console.log(p1);
+        let p2=new Promise(function(resolve, reject){
+            
+        })
+    </script>
+</body>
+</html>

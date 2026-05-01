@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excludes Method Example</title>
+</head>
+<body>
+    <h2>Open Console to See the Output</h2>
+
+    <script>
+        function excludes(array, valuesToExclude) {
+            // Create a new array that excludes specified values
+            let filteredArray = array.filter(item => !valuesToExclude.includes(item));
+            return filteredArray;
+        }
+
+        // Test Data
+        let originalArray = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        let valuesToRemove = [2, 4, 6, 8];
+
+        // Call excludes function
+        let newArray = excludes(originalArray, valuesToRemove);
+
+        // Log results in the console
+        console.log("Original Array:", originalArray);
+        console.log("Values to Exclude:", valuesToRemove);
+        console.log("New Array after Exclusion:", newArray);
+    </script>
+</body>
+</html>

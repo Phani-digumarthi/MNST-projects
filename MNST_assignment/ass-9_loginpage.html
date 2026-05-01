@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        .leo {
+            font-size: 2em;
+            color: rgb(255, 255, 255);
+            user-select: none;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;  
+            background-image: url("./3d-rendering-hexagonal-texture-background.jpg");
+            background-size: cover;
+            z-index: 99;
+        }
+        h1 {
+            margin-left: 80px;
+            margin-bottom: 50px;
+            color: white;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px 0;
+            background: linear-gradient(50deg, rgb(36, 34, 34) 10%, rgb(138, 10, 10) 90%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 99;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .navigation a {
+            position: relative;
+            font-size: 1.2em;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 40px;
+            transition: color 0.3s ease;
+        }
+        .navigation .buttonlogin-popup {
+            position: relative;
+            font-size: 1.2em;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 40px;
+            background: #000;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition:  0.3s ease;
+        }
+        .navigation a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 2px;
+            background: #fff;
+            border-radius: 50px;
+            transform-origin: right;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .navigation a:hover::after {
+            transform-origin: left;
+            transform: scaleX(1);
+        }
+        .navigation .buttonlogin-popup:hover {
+            background: #ff2a00;
+        }
+        .wrapper {
+            position: relative;
+            max-width: 400px;
+            margin: auto;
+            padding: 60px;
+            background: transparent;
+            backdrop-filter: blur(1px);
+            border-radius: 40px;
+            box-shadow: 1px 2px 4px rgba(230, 228, 228, 0.9);
+        }
+        .form-box {
+            display: none;
+        }
+        .form-box.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>  
+        <h2 class="leo" style="color: white;">LOGIN</h2>        
+        <nav class="navigation">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Services</a>           
+            <button class="buttonlogin-popup">Login</button>      
+        </nav>  
+    </header>   
+    <div class="wrapper">   
+        <div class="form-box login active">      
+            <h1 style="color: white;">Login</h1>      
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"></span>
+                    <label style="color: white;">Email : <input type="Email" required></label>
+                <br><br>
+                    <span class="icon"></span>
+                    <label style="color: white;">Password : <input type="Password" required></label>
+                </div>
+                <br>
+                <div class="remember-forgot">
+                    <label style="color: white;"><input type="checkbox">Remember Me</label>
+                    <a href="#" style="color: rgb(86, 165, 255);">Forgot Password</a>
+                </div>
+                <br>
+                <button type="submit" class="btn">Login</button>
+                <div class="login-register">
+                    <p style="color: white;">don't have an account?<a href="#" class="register-link" style="color: rgb(86, 165, 255);">Register</a></p>
+                </div>            
+            </form>       
+        </div>
+        <div class="form-box register">      
+            <h1 style="color: white;">Register</h1>      
+            <form action="#">
+                <div class="input-box">
+                    <span class="icon"></span>
+                    <label style="color: white;">Email : <input type="Email" required></label>
+                <br><br>
+                    <span class="icon"></span>
+                    <label style="color: white;">Password : <input type="Password" required></label>
+                </div>
+                <br>
+                <button type="submit" class="btn">Register</button>
+                <div class="login-register">
+                    <p style="color: white;">already have an account?<a href="#" class="login-link" style="color: rgb(86, 165, 255);">Login</a></p>
+                </div>            
+            </form>       
+        </div>
+    </div>
+    <script>
+        const registerLink = document.querySelector('.register-link');
+        const loginLink = document.querySelector('.login-link');
+        const loginForm = document.querySelector('.form-box.login');
+        const registerForm = document.querySelector('.form-box.register');
+
+        registerLink.addEventListener('click', () => {
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+        });
+        loginLink.addEventListener('click', () => {
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+        });
+    </script>
+</body>
+</html>

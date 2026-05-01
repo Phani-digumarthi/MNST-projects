@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: monospace;
+        }
+        .container {
+            background-color: #242424;
+            border-radius: 30px;
+            box-shadow: 0 0 10px rgba(37, 33, 46, 0.879);
+            padding: 40px;
+            margin-top: 150px;
+        }
+        h1 {
+            color: #fafbfc;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background-color: #da3a1e;
+            border-color: #da3a1e;
+            border-radius: 50px; ;
+            width: 20%;
+            margin-left: 80%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Output</h1>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Index</th>
+                    <th>Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prediction in predictions %}
+                <tr>
+                    <td>{{ loop.index0 }}</td> // Use loop.index0 for zero-based index 
+                    <td>{{ prediction }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="/" class="btn btn-primary">Go Back</a>
+    </div>
+</body>
+</html>

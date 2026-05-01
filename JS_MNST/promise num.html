@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let number= prompt("enter the number");
+        
+        let p1=new Promise(function(resolve, reject){
+            if(number%2==0)
+            resolve('promise success');
+        else
+        resolve('promise failed');
+        });
+        p1.then(function(res){
+            console.log(res+'ByMNST');
+        });
+            p1.catch(function(res){
+                console.log(res+'ByMNST');
+            });
+    </script>
+</body>
+</html>

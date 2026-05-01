@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            width: 1000px;
+            height: 150px;
+            border: 2px solid black;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        td {
+            border: 2px solid black;
+            padding: 8px;
+        }
+        tr:first-child {
+            font: bold 20px Georgia, serif;
+            background-color: rgb(213, 133, 29);
+            color: rgb(255, 255, 255); /* Change text color of the first row */
+        }
+        tr:nth-child(even) {
+            background-color: rgb(233, 227, 227); /* Change background color of even rows */
+        }
+    </style>
+</head>
+<body>
+    <table id="cse">
+    </table>
+    <script>
+        let users=[{
+            name:"NAME",
+            branch:"BRANCH",
+            city:"CITY",
+            email:"EMAIL",
+            semester:"SEMESTER",
+            rollno:"ROLLNO",
+            phone:"PHONE"
+        },{
+            name:"PHANI",
+            branch:"CSE",
+            city:"KKD",
+            email:"phani116@gmail.com",
+            semester:"3-1",
+            rollno:"22MH1A0514",
+            phone:9876543210
+        },{
+            name:"MOULI",
+            branch:"ECE",
+            city:"RJY",
+            email:"mouli420@gmail.com",
+            semester:"3-1",
+            rollno:"22MH1A0536",
+            phone:9876543210
+        },{
+            name:"SIDDU",
+            branch:"AIML",
+            city:"HYD",
+            email:"siddu369@gmail.com",
+            semester:"3-1",
+            rollno:"22MH1A0528",
+            phone:9876543210
+        },{
+            name:"ANIL",
+            branch:"CSE",
+            city:"KKD",
+            email:"anil343@gmail.com",
+            semester:"3-1",
+            rollno:"22MH1A0504",
+            phone:9876543210
+        },{
+            name:"VINNU",
+            branch:"AIML",
+            city:"RJY",
+            email:"vinnu678@gmail.com",
+            semester:"3-1",
+            rollno:"22MH1A0522",
+            phone:9876543210
+        },]
+
+        let table=document.getElementById("cse");
+
+        for(user of users){
+
+            let tr=document.createElement('tr');
+
+            let td1=document.createElement('td');
+            td1.textContent=user.name;
+            tr.appendChild(td1);
+            
+            let td2=document.createElement('td');
+            td2.textContent=user.branch;
+            tr.appendChild(td2);
+
+            let td3=document.createElement('td');
+            td3.textContent=user.semester;
+            tr.appendChild(td3);
+
+            let td4=document.createElement('td');
+            td4.textContent=user.rollno;
+            tr.appendChild(td4);
+
+            let td5=document.createElement('td');
+            td5.textContent=user.phone;
+            tr.appendChild(td5);
+
+            let td6=document.createElement('td');
+            td6.textContent=user.email;
+            tr.appendChild(td6);
+
+            let td7=document.createElement('td');
+            td7.textContent=user.city;
+            tr.appendChild(td7);
+
+            table.appendChild(tr);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let person = {
+            name : 'phani',
+            sal : 50000,
+
+        };
+        console.log(typeof (person));
+        console.log(person.name);
+        console.log(person["sal"]);
+        console.log(person[input]);
+        let cse = new Object();
+        cse.name="srinivas";
+        cse.dept="DS";
+        cse.sal="50000";
+        console.log(cse.dept);
+
+        function student(name,branch,mobileno){
+            this.name=name;
+            this.branch=branch;
+            this.mobileno=mobileno;            
+        }
+        var st=new student("phani","cse",12345);
+        console.log(st);
+        var st=new student("srinivas","ece",37848);
+        console.log(st);
+        
+       letrocks={
+        name:phani,
+        dept:cse,
+        disp:function(){
+            console.log("welcome to cse")
+        }
+
+       }
+       console.log(rocks.name);
+
+let mobile={
+    name:"SAMSUNG",
+    color:"gold",
+    price:"70000"
+}
+for (i in mobile){
+    document.write(mobile[i]+"</br>");
+}
+let mnst={
+    name:"phani",
+    branch:"cse",
+    sem:3
+};
+console.log(Object.keys(mnst));
+Object.keys(mnst).forEach(key=>console.log(key));
+Object.values(mnst).forEach(values=>console.log(values));
+
+let csestudents ={
+    name:"phani",
+    branch:"cse",
+    marks:{
+        java:90,
+        python:75,
+        android:80
+    }
+}
+console.log(csestudents.marks.java);
+
+
+    </script>
+</body>
+</html>

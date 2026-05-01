@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       /* let s1=new Set();
+        console.log(s1);*/
+        let s1=new Set("phani");
+        console.log(s1);
+        let cse=new Set();
+        cse.add("lucky");
+        cse.add("sirisha");
+        cse.add("mouli");
+        cse.add("anil");
+        console.log(cse);
+        let cse1=new Set(["lucky","sirisha","mouli","anil"]);
+        let cse2=new Set(["mouli","anil"]);
+        console.log(cse1.has("mouli"));
+        let a=cse1.delete("sirisha");
+        console.log(a);
+        cse2.clear();
+        console.log(cse2);
+        let cse3=new Set(["ravi","sai","sri"]);
+        let cse4=new Set(["ravi","sai"]);
+        let common=[];
+        for(let i of cse4){
+            if(cse3.has(i)){
+                common.push(i);
+            }
+        }
+        console.log(common);
+
+    </script>
+</body>
+</html>

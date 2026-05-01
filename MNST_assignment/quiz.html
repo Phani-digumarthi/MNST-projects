@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Quiz App</title>
+    <style>
+        /* Basic styling for the quiz */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: left;
+            margin: 20px;
+        }
+        .quiz-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.2);
+        }
+        .question {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .options label {
+            display: block;
+            margin: 5px 0;
+        }
+        .btn {
+            margin-top: 10px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2>Mini Quiz App</h2>
+        <div id="quiz"></div>
+        <button class="btn" onclick="submitQuiz()">Submit</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        // Array of quiz questions
+        const questions = [
+            {
+                question: "What is the capital of France?",
+                options: ["Berlin", "Madrid", "Paris", "Rome"],
+                answer: "Paris"
+            },
+            {
+                question: "What is 2 + 2?",
+                options: ["3", "4", "5", "6"],
+                answer: "4"
+            },
+            {
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Saturn"],
+                answer: "Mars"
+            },
+            {
+                question: "Who wrote 'Hamlet'?",
+                options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+                answer: "William Shakespeare"
+            },
+            {
+                question: "What is the largest ocean on Earth?",
+                options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"],
+                answer: "Pacific Ocean"
+            }
+        ];
+        
+        // Function to display the quiz questions
+        function displayQuiz() {
+            let quizContainer = document.getElementById("quiz");
+            quizContainer.innerHTML = ""; // Clear previous content
+            
+            questions.forEach((q, index) => {
+                let questionHTML = `<div class='question'>${index + 1}. ${q.question}</div>`;
+                questionHTML += "<div class='options'>";
+                
+                q.options.forEach(option => {
+                    questionHTML += `
+                        <label>
+                            <input type='radio' name='question${index}' value='${option}'> ${option}
+                        </label>
+                    `;
+                });
+                
+                questionHTML += "</div>";
+                quizContainer.innerHTML += questionHTML;
+            });
+        }
+        
+        // Function to submit the quiz and calculate score
+        function submitQuiz() {
+            let score = 0;
+            
+            questions.forEach((q, index) => {
+                let selectedOption = document.querySelector(`input[name='question${index}']:checked`);
+                
+                if (selectedOption && selectedOption.value === q.answer) {
+                    score++; // Increase score if answer is correct
+                }
+            });
+            
+            document.getElementById("result").innerText = `Your Score: ${score} / ${questions.length}`;
+        }
+        
+        // Initialize the quiz when the page loads
+        window.onload = displayQuiz;
+    </script>
+</body>
+</html>

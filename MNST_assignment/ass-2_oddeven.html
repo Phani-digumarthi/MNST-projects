@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd or Even Checker</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            margin-top: 70px;
+            align-items: center;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+        }
+        label, input, button {
+            display: block;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #302a27;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #b33600;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Odd or Even Checker</h2>
+        <label for="numberInput">Enter a number:</label>
+        <input type="number" id="numberInput">
+        <button onclick="checkOddEven()">Check</button>
+        <ul id="result"></ul>
+    </div>
+    <script>
+        function checkOddEven() {
+            let num = document.getElementById("numberInput").value;
+            let resultList = document.getElementById("result");
+            resultList.innerHTML = "";
+            for (let i = 1; i <= num; i++) {
+                let listItem = document.createElement("li");
+                listItem.textContent = `${i} is ${i % 2 === 0 ? 'Even' : 'Odd'}`;
+                resultList.appendChild(listItem);
+            }
+        }
+    </script>
+</body>
+</html>

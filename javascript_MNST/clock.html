@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(210, 70, 117);
+        }
+        .time{
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            line-height: 150px;
+            font-family: vergentina, sans-serif;
+            font-size: 100px;
+            text-align: center; 
+            margin: 0px 8px;
+            background-color: rgb(216, 185, 210);
+            border-radius: 20px;
+            border: 2px solid rgba(30, 52, 175, 0);
+            
+        }
+        h1{
+            font-size: 50px;
+            margin-left: 10px;
+        }
+        .outtime{
+            justify-self: center;
+            padding-top: 10%;
+        }
+        .date{
+            justify-self: center;
+            margin-left: 320px;
+            margin-top: 20px;
+            color: white;
+
+        }
+        .days{
+            display: inline;
+            font-size: 30px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0px 10px;
+            padding-left: 10px;
+        }
+    </style>
+    <script>
+        function cseclock(){
+            var d=new Date();
+            var h=d.getHours();
+            var n=d.getMinutes();
+            var s=d.getSeconds();
+            var y=d.getFullYear();
+            var daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            var dayName = daysOfWeek[d.getDay()]; 
+            var months = ["Jan", "Feb", "Mar", "Apr", "May", "June", "July" ,"Aug" ,"Sep","Oct","Nov","Dec"];
+            var monthnames = months[d.getMonth()]; 
+            var datesofmonth = ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31"];
+            var date = datesofmonth[d.getDate() - 1];
+
+            var  hou=document.getElementById("hours");
+            var  min=document.getElementById("min");
+            var  seconds=document.getElementById("sec");
+            var  ye=document.getElementById("year");
+            var  dayna=document.getElementById("day");
+            var  mons=document.getElementById("mon");
+            var  dat=document.getElementById("date");
+
+            ye.innerHTML=y;
+            hou.innerHTML=h;
+            min.innerHTML=n;
+            seconds.innerHTML=s;
+            dayna.innerHTML = `${dayName}`;
+            mons.innerHTML = `${monthnames}`;
+            dat.innerHTML = `${date}`;
+            setTimeout(cseclock,1000);
+        }
+    </script>
+</head>
+<body onload="cseclock()">
+    <div class="outtime">
+        <h1 id="year"></h1>
+        <div class="time" id="hours"></div>
+        <div class="time" id="min"></div>
+        <div class="time" id="sec"></div>
+    </div>
+    <div class="date">
+        <div class="days" id="day"></div>
+        <div class="days" id="mon"></div>
+        <div class="days" id="date"></div>
+    </div>
+</body>
+</html>

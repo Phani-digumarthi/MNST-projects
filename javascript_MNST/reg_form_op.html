@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+              margin: 0;
+              height: 100vh;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              font-family: Arial, sans-serif;
+            }
+            .form-container {
+              text-align: left;
+              padding: 20px;
+              border: 1px solid #ccc;
+              border-radius: 10px;
+              box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+              background-image: url(white-notepad-and-ink-pen-on-the-wooden-desk-register-now-concept-photo.jpg) center;
+              background-size: cover;
+              width: 400px; 
+              min-height: 500px;
+          }
+          table{
+              background-color: aliceblue;
+          }
+          td {
+              padding: 8px;
+              vertical-align: top;
+              color: rgb(83, 5, 5);
+          }
+          td:first-child {
+              text-align: right;
+              font-weight: bold;
+          }
+      </style>
+      </head>
+      <body>
+      <form>
+          <table>
+              <tr>
+                  <td>Enter Name:</td>
+                  <td><input type="text" name="username"></td>
+              </tr>
+              <tr>
+                <td>Enter Name:</td>
+                <td><input type="text" name="username"></td>
+            </tr>
+              <tr>
+                  <td>Select Gender:</td>
+                  <td>
+                      <input type="radio" name="gender" value="MALE"> Male<br>
+                      <input type="radio" name="gender" value="FEMALE"> Female
+                  </td>
+              </tr>
+              <tr>
+                  <td>Select Branch:</td>
+                  <td>
+                      <input type="radio" name="branch">CSE
+                       <br>
+                      <input type="radio" name="branch">ECE
+                      <br>
+                      <input type="radio" name="branch">EEE
+                      <br>
+                      <input type="radio" name="branch">CIV
+                      <br>
+                      <input type="radio" name="branch">MECH
+                      <br>
+                      </td>
+                  </tr>
+                  <tr>
+                      <td>Enter Address:</td>
+                      <td><textarea name="address" rows="4" cols="30"></textarea></td>
+                  </tr>
+                  <tr>
+                      <td>Select College:</td>
+                      <td>
+                          <select name="college">
+                              <option value="ADITYA UNIVERSITY">AUS</option>
+                              <option value="ADITYA COLLEGE OF ENGINEERING AND TECHNOLOGY">ACET</option>
+                              <option value="ADITYA COLLEGE OF ENGINEERING">ACOE</option>
+                              <option value="PRAGATHI ENGINEERING COLLEGE">PEC</option>
+                              <option value="GIET UNIVERSITY">GGU</option>
+                          </select>
+                      </td>
+                  </tr>
+                      <td colspan="2" style="text-align: center;">
+                          <button type="submit">Submit</button>
+                          <button type="reset">Reset</button>
+                      </td>
+                  </tr>
+              </table>
+          </form>
+      </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <input type="button" value="DETAILS" onclick="disp()">
+    <table id="t1" border="1">
+    </table>
+    <br><br>
+    
+    <input type="button" value="pickWinner" onclick="pickwinner()">
+    <br>
+    <div>
+        <h1 id="id1"></h1>
+    </div>
+    
+    <script>
+         function disp(){
+            document.getElementById('t1').innerHTML = "<thead><tr><th>NAME</th><th>VILLAGE </th></tr></thead>";
+            for(var i=0;i<localStorage.length;i++){
+                var k=localStorage.key(i);
+                var v=localStorage.getItem(k);
+
+                var tr=document.createElement("tr");
+                var td1=tr.appendChild(document.createElement('td'));
+                var td2=tr.appendChild(document.createElement('td'));
+                td1.innerHTML=k;
+                td2.innerHTML=v;
+                
+                document.getElementById('t1').appendChild(tr);
+                
+            }
+        }
+        function pickwinner(){
+            var names=[];
+            var location=[];
+
+            for(var i=0;i<localStorage.length;i++){
+                var k=localStorage.key(i);
+                var v=localStorage.getItem(k);
+                names.push(k);  
+                location.push(v);
+            }
+            
+            i = Math.floor(Math.random() * names.length);
+            console.log(names[i]);
+            document.getElementById("id1").innerHTML="winner:"+names[i]+"<br>location:"+location[i];
+            
+        }
+
+    </script>
+</body>
+</html>

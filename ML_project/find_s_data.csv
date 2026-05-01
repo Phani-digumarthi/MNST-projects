@@ -1,0 +1,11 @@
+Attribute1,Attribute2,Attribute3,Class
+Sunny,Hot,High,Yes
+Sunny,Hot,Low,No
+Overcast,Hot,High,Yes
+Rainy,Mild,High,Yes
+Rainy,Cool,Low,No
+Overcast,Mild,High,Yes
+Sunny,Cool,High,No
+Sunny,Mild,High,Yes
+Overcast,Hot,Low,Yes
+Rainy,Mild,Low,No

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>User Registration Form</h2>
+    <form id="registrationForm">
+        <label>
+            Name: <input type="text" id="name" name="name" required maxlength="50">
+        </label>
+        <br><br>
+        <label>
+            Email: <input type="text" id="email" email="email" required>
+        </label>
+        <br><br>
+        <label>
+            Password: <input type="text" id="password" password="password" required minlength="8">
+        </label>
+        <br><br>
+        <label>
+            Gender:
+            <input type="radio" name="gender" value="male" required>male
+            <input type="radio" name="gender" value="female" required>female
+            <input type="radio" name="gender" value="other" required>other
+        </label><br><br>
+        <label>
+            birthDate:
+            <input type="date" name="dob" id="dob" required>
+        </label><br><br>
+        <label>profilePic:
+            <input type="file" name="profilePic" id="profilePic">
+        </label>
+        <br><br>
+        <button type="submit">Submit</button>
+        <button type="reset">reset</button>
+    </form>
+    <h2>Registered Users</h2>
+    <table id="userTable" border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>profilePic</th>
+        </tr>
+    </table>
+</body>
+</html>
