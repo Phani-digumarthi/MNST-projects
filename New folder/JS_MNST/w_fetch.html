@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        async function disp(){
+            const fileurl="http://api.weatherstack.com/current?access_key=ccb1e29abff1c194d4127d7f03c5ddbc&query=Kakinada"
+            fetch(fileurl).then(c=>c.json()).then(data=>console.log(data.current.temperature));   
+        }
+        disp();
+    </script>
+</body>
+</html>

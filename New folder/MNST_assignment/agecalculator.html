@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+</head>
+<body>
+    <h2>Enter Birth Date:</h2>
+    <input type="date" id="birthDate">
+    <button onclick="displayAge()">Calculate Age</button>
+    <p id="result"></p>
+
+    <script>
+        function calculate_age(birthDate) {
+            let today = new Date(); // Get the current date
+            let age = today.getFullYear() - birthDate.getFullYear(); // Get initial age difference
+            let monthDifference = today.getMonth() - birthDate.getMonth();
+            let dayDifference = today.getDate() - birthDate.getDate();
+
+            // Adjust age if birthdate hasn't occurred yet this year
+            if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+                age--;
+            }
+            return age;
+        }
+
+        function displayAge() {
+            let inputDate = document.getElementById("birthDate").value;
+            if (inputDate) {
+                let birthDate = new Date(inputDate);
+                let age = calculate_age(birthDate);
+                document.getElementById("result").innerText = "Your Age: " + age;
+            } else {
+                document.getElementById("result").innerText = "Please enter a valid date.";
+            }
+        }
+    </script>
+</body>
+</html>

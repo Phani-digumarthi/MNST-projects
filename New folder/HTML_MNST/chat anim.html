@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.animation-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.moving-object {
+  position: absolute;
+  top: 50%;
+  left: -100px;
+  width: 100px;
+  height: 100px;
+  background-color: rgba(0, 123, 255, 0.8);
+  border-radius: 50%;
+  animation: moveBehind 5s linear infinite;
+  transform: translateY(-50%);
+  z-index: 0; /* Ensures it stays behind the text */
+}
+
+.text {
+  position: relative;
+  z-index: 1; /* Ensures it stays in front of the moving object */
+  font-size: 3rem;
+  color: #333;
+}
+
+@keyframes moveBehind {
+  0% {
+    transform: translateY(-50%) translateX(-100%);
+  }
+  100% {
+    transform: translateY(-50%) translateX(100vw);
+  }
+}
+
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moving Animation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="animation-container">
+    <div class="moving-object"></div>
+    <h1 class="text">Hello Awesome</h1>
+  </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.animation-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.moving-object {
+  position: absolute;
+  top: 50%;
+  left: -100px;
+  width: 100px;
+  height: 100px;
+  background-color: rgba(0, 123, 255, 0.8);
+  border-radius: 50%;
+  animation: moveBehind 5s linear infinite;
+  transform: translateY(-50%);
+  z-index: 0; /* Ensures it stays behind the text */
+}
+
+.text {
+  position: relative;
+  z-index: 1; /* Ensures it stays in front of the moving object */
+  font-size: 3rem;
+  color: #333;
+}
+
+@keyframes moveBehind {
+  0% {
+    transform: translateY(-50%) translateX(-100%);
+  }
+  100% {
+    transform: translateY(-50%) translateX(100vw);
+  }
+}
+
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moving Animation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="animation-container">
+    <div class="moving-object"></div>
+    <h1 class="text">Hello Awesome</h1>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excludes Method Example</title>
+    <style>
+        body {
+            font-family:'Lucida Sans', sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: rgb(0, 0, 0);
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input[type="text"] {
+            width: 50%;
+            padding: 6px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border-radius: 20px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: rgb(195, 61, 20);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(165, 51, 10);
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Excludes Method Example</h1>
+    <label for="originalArray">Original Array</label>
+    <input type="text" id="originalArray">
+    <br>
+    <label for="valuesToRemove">Values to Exclude</label>
+    <input type="text" id="valuesToRemove">
+    <br>
+    <button onclick="processExclusion()">Exclude Values</button>
+    <p id="result"></p>
+
+    <script>
+        function excludes(array, valuesToExclude) {
+            let filteredArray = array.filter(item => !valuesToExclude.includes(item));
+            return filteredArray;
+        }
+        function processExclusion() {
+            let originalArray = document.getElementById('originalArray').value.split(',').map(Number);
+            let valuesToRemove = document.getElementById('valuesToRemove').value.split(',').map(Number);
+            let newArray = excludes(originalArray, valuesToRemove);
+            document.getElementById('result').innerText = `New Array after Exclusion: ${newArray}`;
+            console.log(`Original Array: ${originalArray}`);
+            console.log(`Values to Exclude: ${valuesToRemove}`);
+            console.log(`New Array after Exclusion: ${newArray}`);
+        }
+    </script>
+</body>
+</html>

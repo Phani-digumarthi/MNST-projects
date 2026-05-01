@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+        }
+        .search-box {
+            margin-bottom: 30px;
+        }
+        .search-box input {
+            width: calc(100% - 120px);
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        .search-box button {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #007BFF;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .search-box button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .results li {
+            padding: 15px;
+            border-bottom: 1px solid #ccc;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="yearInput" placeholder="Enter year to search for movies">
+            <button id="searchButton">Search</button>
+        </div>
+        <ul class="results" id="results"></ul>
+    </div>
+
+    <script>
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const year = document.getElementById('yearInput').value;
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+
+            if (year.length === 4 && !isNaN(year)) {
+                fetch(`path = kagglehub.dataset_download("rounakbanik/the-movies-dataset"=${year}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        data.movies.forEach(movie => {
+                            const li = document.createElement('li');
+                            li.textContent = movie.title;
+                            results.appendChild(li);
+                        });
+                    })
+                    .catch(error => {
+                        console.error('Error fetching movies:', error);
+                    });
+            }
+        });
+
+
+        // Line of code to upload the dataset
+        // fetch('https://api.example.com/upload', { method: 'POST', body: dataset });
+    </script>
+</body>
+</html>

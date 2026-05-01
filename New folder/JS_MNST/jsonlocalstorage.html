@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store and Print User Data</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-image: url("3d-rendering-hexagonal-texture-background.jpg"); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            color: white;
+        }
+        .container {
+            background: transparent;
+            background-blend-mode: color-burn;
+            padding: 60px;
+            margin-top: 100px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0px 1px 10px rgba(7, 0, 0, 0.9);
+            backdrop-filter: blur(5px); 
+        }
+        input {
+            display: flex;
+            margin: 10px auto;
+            padding: 10px;
+            width: 200px;
+            border: none;
+            border-radius: 20px;
+        }
+        input[type="text"] {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        input[type="button"] {
+            background-color: #e74c3c;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+        }
+        
+        input[type="button"]:hover {
+            background-color: #c0392b;
+        }
+        .finalizewinner {
+            background-color: #e74c3c;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 50px;
+            border-radius: 5px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Player 1</h2>
+        <input type="text" id="tf1" name="name" placeholder="Enter Name"/>
+        <input type="text" id="tf2" name="age" placeholder="Enter Age"/>
+        <input type="text" id="tf3" name="skill" placeholder="Enter Skill"/>
+        <input type="button" id="btn" onclick="saveAndLog()" value="Save Info"/>
+    </div>
+    <div class="container">
+        <h2>Player 2</h2>
+        <input type="text" id="tf1" name="name" placeholder="Enter Name"/>
+        <input type="text" id="tf2" name="age" placeholder="Enter Age"/>
+        <input type="text" id="tf3" name="skill" placeholder="Enter Skill"/>
+        <input type="button" id="btn" onclick="saveAndLog()" value="Save Info"/>
+    </div>
+    <div class="container">
+        <h2>Player 3</h2>
+        <input type="text" id="tf1" name="name" placeholder="Enter Name"/>
+        <input type="text" id="tf2" name="age" placeholder="Enter Age"/>
+        <input type="text" id="tf3" name="skill" placeholder="Enter Skill"/>
+        <input type="button" id="btn" onclick="saveAndLog()" value="Save Info"/>
+    </div>
+    <button class="finalizewinner" onclick="window.location.href='lsjson.html';">Finalize Winner</button>
+
+    <script>
+        function saveAndLog(){
+            var name = document.getElementById("tf1").value;
+            var age = document.getElementById("tf2").value;
+            var skill = document.getElementById("tf3").value;
+            
+            if (!name || !age || !skill) {
+                alert("fill all fields");
+                return;
+            }
+            
+            var userData = { name, age, skill };
+            localStorage.setItem("userData", JSON.stringify(userData));
+            
+            console.log("Loaded Data from Local Storage:", JSON.parse(localStorage.getItem("userData")));
+            
+            saveToFile(`Name: ${name}\nBranch: ${age}\nCity: ${skill}`);
+        }
+        
+        function saveToFile(data) {
+            var blob = new Blob([data], { type: 'text/plain' });
+            var anchor = document.createElement('a');
+            anchor.href = URL.createObjectURL(blob);
+            anchor.download = "userData.txt";
+            anchor.click();
+        }
+    </script>
+</body>
+</html>

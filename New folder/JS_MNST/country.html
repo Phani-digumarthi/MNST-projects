@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .dog-animation {
+            position: absolute;
+            bottom: 0;
+            width: 100px;
+            height: auto;
+            animation: run 5s linear infinite;
+        }
+
+        @keyframes run {
+            0% { left: -100px; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="tf1">
+    <input type="button" value="click karo" onclick="disp()">
+    <img id="i1" height="200" width="200">
+    <marquee behavior="scroll" direction="right">
+        <img src="Puppy - run cycle🐕.gif" class=dog alt="Horse GIF" height="100">
+    </marquee>
+    <script>
+        async function disp(){
+            var i=document.getElementById("tf1").value;
+            var i1=document.getElementById("i1");
+            let p=fetch("https://restcountries.com/v3.1/name/"+i+"?fullText=True");
+            p.then(x=>x.json()).then(data=>{
+                console.log(data);
+                i1.src = data[0].flags.png;
+            })
+        }
+    </script>
+</body>
+</html>

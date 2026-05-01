@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form name="f1">
+        <input type="text" id="tf1">
+        <input type="text" id="tf2">
+        <input type="text" id="tf3">
+        <input type="button" value="click karo" onclick="addRow()">
+        <table id="tb1" border="1"></table>
+    </form>
+    <script>
+        function addRow(){
+            var name = document.getElementById("tf1").value;
+            var branch = document.getElementById("tf2").value;
+            var city = document.getElementById("tf3").value;
+            var row = document.createElement('tr');
+            var td1 = row.appendChild(document.createElement('td'));
+            var td2 = row.appendChild(document.createElement('td'));
+            var td3 = row.appendChild(document.createElement('td'));
+            td1.innerHTML = name;
+            td2.innerHTML = branch;
+            td3.innerHTML = city;
+            document.getElementById("tb1").appendChild(row);
+        }
+    </script>
+</body>
+</html>
+<form name="f2">
+    <input type="button" value="Select Winner" onclick="selectWinner()">
+</form>
+<script>
+    function addRow() {
+        var name = document.getElementById("tf1").value;
+        var branch = document.getElementById("tf2").value;
+        var city = document.getElementById("tf3").value;
+        var row = document.createElement('tr');
+        var td1 = row.appendChild(document.createElement('td'));
+        var td2 = row.appendChild(document.createElement('td'));
+        var td3 = row.appendChild(document.createElement('td'));
+        td1.innerHTML = name;
+        td2.innerHTML = branch;
+        td3.innerHTML = city;
+        document.getElementById("tb1").appendChild(row);
+
+        var persons = JSON.parse(localStorage.getItem('persons')) || [];
+        persons.push({ name: name, branch: branch, city: city });
+        localStorage.setItem('persons', JSON.stringify(persons));
+    }
+
+    function selectWinner() {
+        var persons = JSON.parse(localStorage.getItem('persons')) || [];
+        if (persons.length > 0) {
+            var winner = persons[Math.floor(Math.random() * persons.length)];
+            alert("The winner is: " + winner.name + " from " + winner.branch + ", " + winner.city);
+        } else {
+            alert("No participants available to select a winner.");
+        }
+    }
+</script>

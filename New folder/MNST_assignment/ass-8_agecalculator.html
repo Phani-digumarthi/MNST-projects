@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', sans-serif;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #e10000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Age Calculator</h2>
+        <p>Check the console for results.</p>
+    </div>
+    <script>
+        function calculate_age(birthDate) {
+            let today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDifference = today.getMonth() - birthDate.getMonth();
+            let dayDifference = today.getDate() - birthDate.getDate();
+            if (monthDifference < 0 || (monthDifference === 0 && dayDifference < 0)) {
+                age--;
+                monthDifference += 12;
+            }
+            if (dayDifference < 0) {
+                monthDifference--;
+                dayDifference += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            return { years: age, months: monthDifference, days: dayDifference };
+        }
+        console.log(calculate_age(new Date(1982, 11, 4)));
+        console.log(calculate_age(new Date(1962, 1, 1))); 
+    </script>
+</body>
+</html>

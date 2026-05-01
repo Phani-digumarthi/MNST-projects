@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>Registration Form</h1>
+    <form id="registrationForm">
+        <label>Name: <input type="text" id="name" name="name" required maxlength="50"></label><br><br>
+        
+        <label>Email: <input type="email" id="email" name="email" required></label><br><br>
+        
+        <label>Password: <input type="password" id="password" name="password" required minlength="6"></label><br><br>
+        
+        <label>Gender:
+            <input type="radio" name="gender" value="Male" required> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other
+        </label><br><br>
+        
+        <label>Date of Birth: <input type="date" id="dob" name="dob" required></label><br><br>
+        
+        <label>Profile Picture: <input type="file" id="profilePic" name="profilePic"></label><br><br>
+        
+        <button type="submit">Register</button>
+    </form>
+    
+    <h2>Registered Users</h2>
+    <table id="userTable">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Date of Birth</th>
+            <th>Profile Picture</th>
+        </tr>
+    </table>
+    
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let gender = document.querySelector('input[name="gender"]:checked').value;
+            let dob = document.getElementById('dob').value;
+            let profilePic = document.getElementById('profilePic').files[0];
+            
+            let table = document.getElementById('userTable');
+            let row = table.insertRow(-1);
+            row.insertCell(0).innerText = name;
+            row.insertCell(1).innerText = email;
+            row.insertCell(2).innerText = gender;
+            row.insertCell(3).innerText = dob;
+            
+            let imgCell = row.insertCell(4);
+            if (profilePic) {
+                let img = document.createElement('img');
+                img.src = URL.createObjectURL(profilePic);
+                img.width = 50;
+                img.height = 50;
+                imgCell.appendChild(img);
+            } else {
+                imgCell.innerText = 'No Image';
+            }
+        });
+    </script>
+</body>
+</html>

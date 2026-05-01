@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Orbitron:wght@400..900&family=Varela+Round&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fossil Watches Discount Calculator</title>
+    <style>
+        body {
+            font-family:'Courier New', Courier, monospace;
+            background-color: #f5f1f1; 
+            padding: 0%;
+            margin: 0%;
+        }
+
+        nav {
+            background-color: #27125e;
+        }
+
+        nav h1 {
+            text-align: center;
+            font-size: xx-large;
+            padding: 20px;
+            color: white;
+        }
+
+        .discount-class {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .discount-class select {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ff0015;
+            border-radius: 5px;
+            background-color: #fff;
+            color: #ff0000;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .discount-class select:hover {
+            background-color: #ff0000;
+            color: #fff;
+        }
+
+        .watches {
+            display: flex;
+            width: auto;
+            justify-content: center;
+        }
+
+        .card {
+            border: 1px solid #ea1717; 
+            border-radius: 5px;
+            padding: 20px;
+            width: 300px;
+            margin: 20px;
+            box-shadow: 0 5px 5px rgba(138, 20, 20, 0.966);
+            background-color: #fff; 
+            text-align: center;
+        }
+
+        .card img {
+            width: 80%;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            margin-bottom: 5px;
+            color: #333; 
+        }
+
+        .card p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #444444; 
+        }
+
+        .card .price {
+            font-weight: bold;
+            color: #000000; 
+            font-size: medium;
+        }
+
+        .card .dis-price{
+            font-weight: bold;
+            color: #411d9c; 
+            font-size: large;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>FOSSIL WATCHES</h1>
+    </nav>
+    <div class="discount-class">
+        <h2>Select the Discount(%) for following Products: </h2>
+        <select id="discount" onchange="applyDiscount()">
+            <option value="0">No Discount</option>
+            <option value="10">10% Discount</option>
+            <option value="20">20% Discount</option>
+            <option value="30">30% Discount</option>
+            <option value="50">50% Discount</option>
+        </select>
+    </div>
+
+    <div class="watches">
+        <div class="card">
+            <img src= "https://fossil.scene7.com/is/image/FossilPartners/FS5380_main?$sfcc_fos_hi-res$" alt="fs5380"> 
+            <h2>Neutra Chronograph</h2>
+            <p><strong>MODEL: </strong>  FS5380</p>
+            <p><strong>COLOR: </strong> brown</p>
+            <p><strong>MATERIAL: </strong> Leather</p>
+            <p class="price">Price: ₹ 12495</p>
+            <p class="dis-price" id="m1"></p>
+            
+        </div>
+
+        <div class="card">
+            <img src="https://fossil.scene7.com/is/image/FossilPartners/FS4812_main?$sfcc_fos_hi-res$" alt="fs4812"> <br>
+            <h2>Grant chronograph</h2> 
+            <p><strong>MODEL: </strong> FS4812</p>
+            <p><strong>COLOR: </strong> black</p>
+            <p><strong>MATERIAL: </strong> Leather</p>
+            <p class="price" >Price: ₹12495</p>
+            <p class="dis-price" id="m2"></p>
+
+        </div>
+
+        <div class="card">
+            <img src="https://fossil.scene7.com/is/image/FossilPartners/ME3256_main?$sfcc_fos_hi-res$" alt="me3256"> 
+            <h2>Bronson Automatic</h2> 
+            <p><strong>MODEL: </strong> ME3256</p>
+            <p><strong>COLOR: </strong> black</p>
+            <p><strong>MATERIAL: </strong> Stainless Steel</p>
+            <p class="price" >Price: ₹ 23995</p>
+            <p class="dis-price" id="m3"></p>
+
+        </div>
+
+        <div class="card">
+            <img src="https://fossil.scene7.com/is/image/FossilPartners/FS4682_main?$sfcc_fos_hi-res$" alt="fs4682"> 
+            <h2>Machine Mid-Size Chronograph</h2> 
+            <p><strong>MODEL: </strong> FS4682</p>
+            <p><strong>COLOR: </strong> black</p>
+            <p><strong>MATERIAL: </strong> Stainless Steel</p>
+            <p class="price" >Price: ₹ 14995</p>
+            <p class="dis-price" id="m4"></p>
+        </div>
+    </div>
+
+    <script>
+        var prices = [12495, 12495, 23995, 14995];
+        var discountedPrices = [];
+        
+        function applyDiscount() {
+            var discountSelected = document.getElementById("discount").value;
+            console.log(discountSelected);
+            discountedPrices = prices.map(
+                (price) => price - (price * discountSelected / 100)
+            );
+            console.log(discountedPrices);
+            document.getElementById("m1").innerText = "Discounted: ₹"+discountedPrices[0].toFixed(2);
+            document.getElementById("m2").innerText = "Discounted: ₹"+discountedPrices[1].toFixed(2);
+            document.getElementById("m3").innerText = "Discounted: ₹"+discountedPrices[2].toFixed(2);
+            document.getElementById("m4").innerText = "Discounted: ₹"+ discountedPrices[3].toFixed(2);
+
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Demo{
+            constructor(n,m,e){
+                this.name=n;
+                this.mobile=m;
+                this.email=e;
+            }
+        disp(){
+            console.log(this.name);
+        }
+        }
+       /* let p1=new demo("phani",143,"djphanisrinivas116@gmail.com")
+        let p2=new demo("siddu",133,"djphanisrinivas116@gmail.com")
+        let p3=new demo("mouli",123,"djphanisrinivas116@gmail.com")
+        console.log(p1);
+        console.log(p2);*/
+
+        class Mine extends Demo{
+            constructor(n,m,e,b,c){
+                super(n,m,e);
+                this.city = c;
+                this.branch = b;
+            }
+        }
+        let p1 = new Mine("phani",123,"djphanisrinivas116@gmail.com","kkd","cse");
+        let p2 = new Mine("siddu",125,"djphanisrinivas116@gmail.com","rjy","cse");
+        console.log(p1);
+        console.log(p2);
+
+    </script>
+</body>
+</html>

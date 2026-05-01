@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table id="csedata" border="1">
+        <tbody></tbody>
+    </table>
+    <script>
+        const jsondata=[
+            {
+                "name":"phani",
+                "age":"20",
+                "branch":"cse",
+                "city":"kakinada"
+            },{
+                "name":"mouli",
+                "age":"21",
+                "branch":"cse",
+                "city":"peta"
+            },{
+                "name":"balu",
+                "age":"22",
+                "branch":"ece",
+                "city":"kovvuru"
+            },{
+                "name":"mohan",
+                "age":"20",
+                "branch":"eee",
+                "city":"rajamundry"
+            }
+        ]
+        const csetable=document.querySelector("#csedata tbody");
+        jsondata.forEach(students=>{
+            const row=document.createElement('tr');
+            const namecell=document.createElement('td');
+            namecell.textContent=students.name;
+            row.appendChild(namecell);
+            const agecell=document.createElement('td');
+            agecell.textContent=students.age;
+            row.appendChild(agecell);
+            const branchcell=document.createElement('td');
+            branchcell.textContent=students.branch;
+            row.appendChild(branchcell);
+            const citycell=document.createElement('td');
+            citycell.textContent=students.city;
+            row.appendChild(citycell);
+            csetable.appendChild(row);
+        })
+    </script>
+</body>
+</html>
